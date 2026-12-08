@@ -25,7 +25,7 @@ const TIMELINE_JUMPS = [
    start: where the era's title sits on the arrow.
    years: the label shown. text: the description (can be empty ``). */
 const ERAS = [
-  { start: 2010.0,  years: "Avant 2014", name: "Avant 2014", text: `` },
+  { start: 2010.0,  years: "Avant 2014", name: "Katy Perry dans Firework was peak", text: `` },
   { start: 2014.0,  years: "2014–2015", name: "Early years",
     text: `Très influencé par mon père.` },
   { start: 2016.0,  years: "2016–2018", name: "Sad boy era/basic rap",
