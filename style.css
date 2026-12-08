@@ -137,8 +137,7 @@ a {
 
 /* Others: blue studs */
 .others {
-  background:
-    conic-gradient(from 45deg, #1b2cff 25%, #0010a8 0 50%, #4d5cff 0 75%, #000a70 0) 0 0 / 20px 20px;
+  background: url("images/others.jpg") center 50% / cover;
 }
 
 /* Paintings: rainbow stripes */
@@ -148,23 +147,17 @@ a {
 
 /* Recipes: red picnic gingham */
 .recipes {
-  background:
-    linear-gradient(90deg, rgba(220, 20, 40, .5) 50%, transparent 0) 0 0 / 20px 20px,
-    linear-gradient(rgba(220, 20, 40, .5) 50%, #fff 0) 0 0 / 20px 20px;
+  background: url("images/food.jpg") center 30% / cover;
 }
 
 /* Book reports: lined notebook paper */
 .books {
-  background:
-    linear-gradient(90deg, transparent 18px, #e33 18px 20px, transparent 20px),
-    repeating-linear-gradient(#fdfbe8 0 11px, #8ab4f8 11px 12px);
+  background: url("images/1984.jpg") center 23% / cover;
 }
 
 /* Music albums: black with vinyl records */
 .albums {
-  background:
-    radial-gradient(circle, #e33 0 3px, #111 4px 9px, #333 10px, #111 11px 13px, transparent 14px) 0 0 / 30px 30px,
-    #000;
+  background: url("images/darkside.jpg") center 35% / cover;
 }
 
 /* Notes: yellow graph paper */
@@ -177,9 +170,7 @@ a {
 
 /* Hockey timeline: ice with rink lines */
 .hockey {
-  background:
-    linear-gradient(90deg, transparent 30%, #1d3a8a 30% 33%, transparent 33% 48%, #c8102e 48% 52%, transparent 52% 67%, #1d3a8a 67% 70%, transparent 70%),
-    #eaf4fb;
+  background: url("images/ch.jpg") center 47% / cover;
 }
 
 /* ============================================
