@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">
+<title>Hockey Clubs Timeline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference, a fan's almanac
+   IDEA the arena record board: ice-white sheet, navy ink, red line accent, gold for the Cup
+   PICTURE one huge timeline, every club a bar coloured by league, gold Cup dots, connectors for merges
+   COLOUR ice #f5f8fb, navy ink, rink red #c8102e, gold #e8a400, league hues
+   TYPE Archivo wide 800 display + Archivo
+   LAYOUT title + figures + legend across the top, then the scrolling board filling the screen; phone stacks, board scrolls both ways */
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fb,#0b111c);--panel:light-dark(#fff,#111a29);--ink:light-dark(#0f1b2d,#e6edf7);--mute:light-dark(#5b6678,#93a0b4);--rule:light-dark(#dfe5ec,#223047);--red:light-dark(#c8102e,#ff5a6e);--gold:#e8a400;
+--IND:light-dark(#b9b2a6,#8f897f);--AHAC:light-dark(#8a3b12,#c46a3a);--CAHL:light-dark(#d4570f,#f08040);--FAHL:light-dark(#d99a00,#f2bd3a);--ECAHA:light-dark(#7a8a12,#b0c040);--OHA:light-dark(#0e7490,#38b2d0);--MHA:light-dark(#0f766e,#2fb8a8);--IPHL:light-dark(#6d28d9,#a37cf0);--OPHL:light-dark(#b45fd6,#d59cf0);--MAR:light-dark(#3b82c4,#6fb0ef);--SEN:light-dark(#7a6f62,#a89c8e);--NHA:light-dark(#b3122e,#ff5a6e);--PCHA:light-dark(#178a45,#3fcf78);--WCHL:light-dark(#4a6b1a,#8fb84a);--NHL:light-dark(#1d3a8a,#6d8ff5);--WHA:light-dark(#d02a8a,#f070b8);--LOW:light-dark(#c9ced6,#3a4558)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px) 14px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end;max-width:1500px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.02em;font-weight:850;font-stretch:112%;margin:0;border-top:6px solid var(--red);padding-top:14px}
+.lede{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:14px}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;font-stretch:110%;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;margin-top:18px;max-width:1500px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:20px;padding:5px 10px;font:13px "Archivo",sans-serif;cursor:pointer;min-height:32px}
+.chip i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.chip[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-1px}
+.chip.off{opacity:.35}
+.find{display:flex;gap:6px;margin-left:auto}
+.find input{font:16px "Archivo",sans-serif;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:15em}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);margin-top:10px;max-width:1500px}
+.keys svg{vertical-align:middle;margin-right:4px}
+.board{margin:8px max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px));position:relative}
+.board.wide{overflow-x:auto}
+.grid{display:grid;grid-template-columns:var(--lw) auto;width:max-content}
+.corner{position:sticky;top:0;left:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--rule);font-size:12px;color:var(--mute);padding:8px 10px;display:flex;align-items:flex-end}
+.axis{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.labels{position:sticky;left:0;z-index:1;background:var(--bg)}
+svg text{font-family:"Archivo",sans-serif}
+.seg{cursor:pointer}
+.dim .seg:not(.on),.dim .cup:not(.on){opacity:.12}
+.row-hi{fill:var(--red);opacity:.12}
+#tip{position:fixed;z-index:9;max-width:300px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#tip b{font-size:14px}
+.notes{max-width:1100px;font-size:14px;color:var(--mute)}
+.notes h2{font-size:20px;color:var(--ink);margin:0 0 6px;font-stretch:110%}
+.notes p{margin:0 0 8px}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}.find{margin-left:0;width:100%}.find input{flex:1}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>North American top-level hockey clubs, 1875 to 2026</h1>
+      <p class="lede">Every senior, Stanley Cup-era and major-pro men's club since the first organized game at Montreal's Victoria Rink. Bars run from first to last season, coloured by league; gold dots are Stanley Cups.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="ctl" id="legend"></div>
+  <div class="keys">
+    <span><svg width="26" height="14"><rect x="0" y="2" width="11" height="10" fill="var(--NHL)"/><rect x="13" y="2" width="13" height="10" fill="var(--NHL)"/><line x1="12" y1="0" x2="12" y2="14" stroke="var(--ink)" stroke-width="2"/></svg>Rename or move</span>
+    <span><svg width="26" height="14"><line x1="0" y1="7" x2="26" y2="7" stroke="var(--mute)" stroke-dasharray="2 3"/></svg>Dormant seasons</span>
+    <span><svg width="14" height="14"><line x1="7" y1="0" x2="7" y2="14" stroke="var(--ink)" stroke-width="1.6"/></svg>Merger</span>
+    <span><svg width="14" height="14"><line x1="7" y1="0" x2="7" y2="14" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 2"/></svg>Players or franchise passed on</span>
+    <span><svg width="14" height="14"><line x1="7" y1="0" x2="7" y2="14" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="1 2"/></svg>Name or records revived</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--gold)" stroke="var(--ink)"/></svg>Stanley Cup</span>
+    <span><svg width="26" height="14"><rect x="0" y="0" width="26" height="14" fill="var(--gold)" opacity=".22"/></svg>Challenge era, 1893–1914: the Cup holder had to accept challenges from other leagues</span>
+  </div>
+  <div class="ctl find" style="margin-top:10px"><input id="q" list="names" placeholder="Find a club, e.g. Kenora" aria-label="Find a club"><datalist id="names"></datalist></div>
+</div>
+
+<div class="board" id="board"><div class="grid" id="grid"></div></div>
+
+<div class="band notes">
+  <h2>How to read it</h2>
+  <p>Years are seasons, labelled by the year they ended (1917–18 sits at 1918). The scope is the top of the men's game: the Montreal clubs of the 1870s and 1880s, the amateur leagues that held the Stanley Cup (AHAC, CAHL, FAHL, ECAHA, Manitoba, Ontario), every club that challenged for it, the early pro leagues (IPHL, OPHL, Maritime, NHA, PCHA, WCHL), the NHL and the WHA. When a club dropped below that level its bar turns grey so you can see how long it lived on.</p>
+  <p>The pale gold band marks the Stanley Cup challenge era, from the first Cup in 1893 to 1914. The Cup worked like a title belt: whoever held it had to accept challenges approved by the trustees, and a club that won its holder's league took the Cup without a challenge. That is why so many small clubs from Manitoba, Ontario, the Maritimes and even Dawson City appear in those years. From 1915 the Cup went to the winner of an annual series between the top pro leagues (NHA, then NHL, against the PCHA and later the WCHL), and from 1926 it was contested only by NHL clubs.</p>
+  <p>The oldest bar is the Victoria club: its members played the first recorded organized game on 3 March 1875 at the Victoria Skating Rink, a game McGill students also played in, and both clubs kept playing afterwards. That is eight years before the 1883 Winter Carnival tournament. Challenge-era Cups follow the Hockey Hall of Fame's list of winners, so a club that won the Cup twice in one year shows one dot. Founding years for some 19th-century clubs are disputed; those are marked in the tooltip.</p>
+  <p>Sources: Wikipedia league and club histories (AHAC, CAHL, FAHL, ECAHA, MHA, IPHL, OPHL, MaPHL, NHA, PCHA, WCHL), the List of Stanley Cup champions, McGill and IIHF on the 1875 game, and NHL.com for the 2026 Cup and the Jets records consolidation of September 2026.</p>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+{
+const LG={IND:'Independent / exhibition',AHAC:'AHAC (1887–98)',CAHL:'CAHL (1899–1905)',FAHL:'FAHL / FHL (1904–09)',ECAHA:'ECAHA / ECHA (1906–09)',OHA:'Ontario HA senior',MHA:'Manitoba HA / MPHL',IPHL:'IPHL (1905–07)',OPHL:'OPHL (1908–11)',MAR:'Maritime leagues',SEN:'Other senior / pro challengers',NHA:'NHA (1910–17)',PCHA:'PCHA (1912–24)',WCHL:'WCHL / WHL (1922–26)',NHL:'NHL (1918– )',WHA:'WHA (1973–79)',LOW:'Below top level'};
+const NOW=2027;
+// row: [label, segments [from,to,league,name?], cups, note, id]
+const R=[
+['Montreal Victorias',[[1875,1886,'IND','Victoria Skating Club / Victoria HC'],[1887,1891,'AHAC','Montreal Victorias'],[1892,1892,'IND'],[1893,1898,'AHAC'],[1899,1905,'CAHL'],[1906,1908,'ECAHA'],[1909,1939,'LOW']],[1895,1896,1897,1898,1899],'Members played the first recorded organized game, 3 Mar 1875. Club founding is variously given as 1874, 1877 or 1881. Left the pro ECAHA in 1908, folded 1939.','vic'],
+['McGill University',[[1877,1886,'IND','McGill University HC'],[1887,1889,'AHAC'],[1890,NOW,'LOW']],[],'First organized club (1877); McGill students played in the 1875 game; won the first Winter Carnival tournament, 1883. Still plays in U Sports.','mcg'],
+['Quebec HC / Bulldogs → Hamilton Tigers',[[1878,1888,'IND','Quebec Hockey Club'],[1889,1898,'AHAC'],[1899,1905,'CAHL'],[1906,1909,'ECAHA'],[1911,1917,'NHA','Quebec Bulldogs'],[1920,1920,'NHL','Quebec Athletic Club'],[1921,1925,'NHL','Hamilton Tigers']],[1912,1913],'Founded 1878 with the Quebec Skating Rink; played the 1883 Carnival. Sat out 1910 and 1917–19. Moved to Hamilton in 1920; franchise revoked 1925 after a players’ strike.','que'],
+['Ottawa HC / Senators → St. Louis Eagles',[[1884,1886,'IND','Ottawa Hockey Club'],[1887,1887,'AHAC'],[1888,1890,'IND'],[1891,1898,'AHAC'],[1899,1903,'CAHL'],[1904,1904,'IND','Ottawa Silver Seven'],[1905,1905,'FAHL'],[1906,1907,'ECAHA'],[1908,1909,'ECAHA','Ottawa Senators'],[1910,1917,'NHA'],[1918,1934,'NHL'],[1935,1935,'NHL','St. Louis Eagles']],[1903,1904,1905,1906,1909,1910,1911,1920,1921,1923,1927],'Founded 1883 (first season counted here 1883–84). Left the CAHL in Feb 1904 with the Cup. Moved to St. Louis 1934, folded 1935.','ott'],
+['Montreal HC (MAAA) → Montreal Royals',[[1885,1886,'IND','Montreal Hockey Club (MAAA)'],[1887,1898,'AHAC'],[1899,1905,'CAHL'],[1906,1908,'ECAHA'],[1909,1932,'LOW'],[1933,1961,'LOW','Montreal Royals']],[1893,1894,1902,1903],'Formally organized Nov 1884; first Stanley Cup winner, 1893. Left the pro ECAHA in 1908, won the 1930 Allan Cup, became the Royals in 1932.','mhc'],
+['Montreal Crystals',[[1886,1886,'IND'],[1887,1889,'AHAC'],[1893,1895,'AHAC']],[],'Won the 1886 Dominion Championship; first AHAC champion. Founding date uncertain.','crys'],
+['Queen’s University (Kingston)',[[1886,1890,'IND'],[1891,1910,'OHA'],[1911,NOW,'LOW']],[],'Kingston played the first league hockey in 1883. Challenged for the Cup in 1895, 1899 and 1906. Dates approximate; still plays as the Gaels.','qu'],
+['Winnipeg Victorias',[[1890,1892,'IND'],[1893,1906,'MHA'],[1909,1922,'LOW']],[1896,1901,1902],'Founded 1889; first western Cup winner (Feb 1896). Later won the Allan Cup 1911 and 1912.','wvic'],
+['Halifax Chebuctos',[[1889,1889,'AHAC']],[],'Dartmouth club that played the 1888–89 AHAC challenges.'],
+['Montreal Dominions',[[1890,1890,'AHAC']],[],''],
+['Montreal Crescents',[[1891,1891,'AHAC']],[],''],
+['Montreal Shamrocks',[[1891,1892,'AHAC'],[1896,1898,'AHAC'],[1899,1905,'CAHL'],[1906,1909,'ECAHA'],[1910,1910,'NHA']],[1899,1900],'Irish-Montreal club; Cup champions 1899 and 1900. Folded after the 1910 NHA season.','sham'],
+['Montreal Britannias',[[1892,1892,'AHAC']],[],''],
+['Winnipeg HC',[[1893,1902,'MHA'],[1906,1906,'MHA'],[1909,1909,'MHA'],[1913,1923,'LOW']],[],'Won the 1913 Allan Cup.'],
+['Winnipeg Dragoons',[[1893,1894,'MHA']],[],''],
+['Rat Portage / Kenora Thistles',[[1895,1902,'SEN','Rat Portage Thistles'],[1903,1905,'MHA'],[1906,1908,'MHA','Kenora Thistles']],[1907],'Founded c.1894. Town renamed Kenora in 1905. Held the Cup Jan to Mar 1907, the smallest town ever to win it. Folded 1908.','ken'],
+['Ottawa Capitals',[[1897,1903,'SEN'],[1904,1904,'FAHL']],[],'Central Canada HA; challenged Dec 1897. Their admission to the AHAC in 1898 broke up that league.'],
+['Toronto Wellingtons',[[1897,1904,'OHA']],[],'Challenged Jan 1902. Dates approximate.'],
+['Halifax Crescents',[[1899,1910,'SEN'],[1911,1914,'MAR']],[],'Challenged 1900. Dates approximate.'],
+['Toronto Marlboros',[[1904,1908,'OHA'],[1909,1989,'LOW']],[],'Founded 1903; senior challenge 1904. Became a famous junior club; junior team left Toronto 1989.'],
+['Winnipeg Rowing Club',[[1903,1905,'MHA']],[],'Challenged Dec 1903.'],
+['Portage Lakes HC (Houghton)',[[1903,1904,'SEN'],[1905,1907,'IPHL']],[],'First openly professional team; IPHL champions 1906 and 1907.'],
+['Pittsburgh Pros',[[1902,1904,'SEN'],[1905,1907,'IPHL']],[],'Western Pennsylvania league before the IPHL.'],
+['Brandon Wheat City',[[1904,1904,'MHA'],[1905,1908,'MHA'],[1919,1923,'LOW']],[],'Manitoba & Northwestern HA in 1904 (shown as Manitoba). Challenged 1904 and 1907.'],
+['Montreal Wanderers',[[1904,1905,'FAHL'],[1906,1909,'ECAHA'],[1910,1917,'NHA'],[1918,1918,'NHL']],[1906,1907,1908,1910],'Formed Dec 1903 by Montreal HC players. Folded Jan 1918 after the Montreal Arena burned.','wan'],
+['Cornwall HC',[[1904,1909,'FAHL']],[],'The only club in all six FAHL seasons.'],
+['Montreal Le National',[[1904,1904,'FAHL'],[1905,1905,'CAHL']],[],'First francophone club in a league with anglophone clubs.'],
+['Dawson City Nuggets',[[1904,1905,'SEN']],[],'Travelled 4,000 miles from the Yukon to challenge, Jan 1905.'],
+['Calumet Miners',[[1905,1907,'IPHL']],[],'IPHL champions 1905.'],
+['Michigan Soo Indians',[[1905,1907,'IPHL']],[],''],
+['Canadian Soo',[[1905,1907,'IPHL']],[],''],
+['Brockville',[[1905,1906,'FAHL'],[1908,1908,'FAHL','Brockville Invincibles']],[],''],
+['Montreal Montagnards',[[1905,1907,'FAHL']],[],''],
+['Montreal Westmount',[[1905,1905,'CAHL']],[],''],
+['Portage la Prairie',[[1905,1908,'MHA']],[],''],
+['Ottawa Victorias',[[1906,1908,'FAHL']],[],'Challenged Jan 1908.'],
+['Smiths Falls',[[1906,1906,'FAHL'],[1909,1909,'FAHL']],[],'Challenged Mar 1906.'],
+['New Glasgow Cubs / Black Foxes',[[1906,1910,'MAR','New Glasgow Cubs'],[1911,1913,'MAR'],[1914,1915,'MAR','New Glasgow Black Foxes']],[],'Challenged Dec 1906. Dates before 1911 approximate.'],
+['Winnipeg Strathconas',[[1907,1908,'MHA']],[],''],
+['Morrisburg',[[1907,1907,'FAHL']],[],''],
+['Edmonton HC',[[1907,1910,'SEN']],[],'Alberta HA; challenged 1908 and 1910.'],
+['Toronto Professionals',[[1908,1909,'OPHL']],[],'Challenged Mar 1908.'],
+['Berlin Dutchmen',[[1908,1911,'OPHL']],[],'Berlin is now Kitchener. Challenged 1910.'],
+['Brantford Indians',[[1908,1911,'OPHL']],[],''],
+['Guelph Royals',[[1908,1909,'OPHL']],[],''],
+['Winnipeg Maple Leafs',[[1908,1909,'MHA']],[],'Challenged 1908.'],
+['Galt Professionals',[[1909,1911,'OPHL']],[],'Challenged 1910 and 1911.'],
+['St. Catharines Pros',[[1909,1909,'OPHL']],[],''],
+['Ottawa Senators (FHL)',[[1909,1909,'FAHL']],[],'Breakaway club of 1909, not the main Ottawa HC.'],
+['Renfrew Creamery Kings',[[1909,1909,'FAHL'],[1910,1911,'NHA']],[],'The “Millionaires”, built by the O’Brien family.'],
+['Winnipeg Shamrocks',[[1909,1909,'MHA']],[],'Last Manitoba pro champions.'],
+['Port Arthur Bearcats',[[1909,1911,'SEN'],[1912,1948,'LOW']],[],'New Ontario HL; challenged 1911. Later Allan Cup winners. Dates approximate.'],
+['Cobalt Silver Kings',[[1909,1909,'SEN'],[1910,1910,'NHA']],[],'Quebec took over this franchise for 1910–11.','cob'],
+['Haileybury Comets',[[1909,1909,'SEN'],[1910,1910,'NHA']],[],''],
+['Montreal Canadiens',[[1910,1917,'NHA','Les Canadiens / Montreal Canadiens'],[1918,NOW,'NHL','Montreal Canadiens']],[1916,1924,1930,1931,1944,1946,1953,1956,1957,1958,1959,1960,1965,1966,1968,1969,1971,1973,1976,1977,1978,1979,1986,1993],'Founded Dec 1909 for the NHA; the oldest club still in the NHL.','mtl'],
+['Waterloo Colts',[[1910,1911,'OPHL']],[],''],
+['Moncton Victorias',[[1911,1913,'MAR']],[],'Challenged 1912 with most of Galt’s players.'],
+['New Westminster Royals → Portland Rosebuds',[[1912,1914,'PCHA','New Westminster Royals'],[1915,1918,'PCHA','Portland Rosebuds']],[],'First PCHA champions. As Portland, the first US club in a Cup final (1916).'],
+['Victoria Aristocrats / Cougars',[[1912,1913,'PCHA','Victoria Senators'],[1914,1916,'PCHA','Victoria Aristocrats'],[1917,1917,'PCHA','Spokane Canaries'],[1919,1922,'PCHA','Victoria Aristocrats'],[1923,1924,'PCHA','Victoria Cougars'],[1925,1926,'WCHL']],[1925],'Moved to Spokane for 1916–17, back to Victoria 1918–19. Last non-NHL Cup winner (1925).','vct'],
+['Vancouver Millionaires / Maroons',[[1912,1922,'PCHA','Vancouver Millionaires'],[1923,1924,'PCHA','Vancouver Maroons'],[1925,1926,'WCHL']],[1915],'First Cup winner from the PCHA.'],
+['Halifax Socials',[[1912,1914,'MAR']],[],''],
+['Toronto Blueshirts',[[1913,1917,'NHA']],[1914],'First Toronto Cup winner. The Leafs do not claim this history.','blu'],
+['Toronto Tecumsehs / Ontarios / Shamrocks',[[1913,1913,'NHA','Toronto Tecumsehs'],[1914,1914,'NHA','Toronto Ontarios'],[1915,1915,'NHA','Toronto Shamrocks']],[],'Merged into the Blueshirts in 1916.','tec'],
+['Sydney Millionaires',[[1913,1915,'MAR']],[],'Challenged 1913.'],
+['Glace Bay Miners',[[1915,1915,'MAR']],[],''],
+['Seattle Metropolitans',[[1916,1924,'PCHA']],[1917],'First US club to win the Stanley Cup.'],
+['Toronto 228th Battalion',[[1917,1917,'NHA']],[],'Army team; ordered overseas mid-season.'],
+['Toronto Arenas / St. Patricks / Maple Leafs',[[1918,1919,'NHL','Toronto Arenas'],[1920,1926,'NHL','Toronto St. Patricks'],[1927,NOW,'NHL','Toronto Maple Leafs']],[1918,1922,1932,1942,1945,1947,1948,1949,1951,1962,1963,1964,1967],'Began as a temporary franchise using the Blueshirts’ players. Renamed Maple Leafs Feb 1927.','tor'],
+['Edmonton Eskimos',[[1920,1921,'SEN'],[1922,1926,'WCHL'],[1927,1927,'LOW']],[],'Big Four League, then WCHL; lost the 1923 final.'],
+['Calgary Tigers',[[1920,1921,'SEN'],[1922,1926,'WCHL'],[1927,1927,'LOW']],[],'Lost the 1924 final.'],
+['Regina Capitals → Portland Rosebuds',[[1922,1925,'WCHL','Regina Capitals'],[1926,1926,'WCHL','Portland Rosebuds']],[],'Moved to Portland 1925; players sold to Chicago 1926.','reg'],
+['Saskatoon / Moose Jaw Sheiks, Crescents',[[1922,1922,'WCHL','Saskatoon / Moose Jaw Sheiks'],[1923,1924,'WCHL','Saskatoon Crescents'],[1925,1926,'WCHL','Saskatoon Sheiks'],[1927,1927,'LOW']],[],'Moved to Moose Jaw mid-1922; Saskatoon re-entered 1922–23.'],
+['Boston Bruins',[[1925,NOW,'NHL']],[1929,1939,1941,1970,1972,2011],'First US club in the NHL.'],
+['Montreal Maroons',[[1925,1938,'NHL']],[1926,1935],'Suspended operations 1938.'],
+['New York / Brooklyn Americans',[[1926,1941,'NHL','New York Americans'],[1942,1942,'NHL','Brooklyn Americans']],[],'Stocked with the Hamilton Tigers’ roster.','nya'],
+['Pittsburgh Pirates → Philadelphia Quakers',[[1926,1930,'NHL','Pittsburgh Pirates'],[1931,1931,'NHL','Philadelphia Quakers']],[],''],
+['Chicago Black Hawks / Blackhawks',[[1927,1986,'NHL','Chicago Black Hawks'],[1987,NOW,'NHL','Chicago Blackhawks']],[1934,1938,1961,2010,2013,2015],'Bought the Portland Rosebuds’ players.','chi'],
+['Detroit Cougars / Falcons / Red Wings',[[1927,1930,'NHL','Detroit Cougars'],[1931,1932,'NHL','Detroit Falcons'],[1933,NOW,'NHL','Detroit Red Wings']],[1936,1937,1943,1950,1952,1954,1955,1997,1998,2002,2008],'Bought the Victoria Cougars’ players and took their name.','det'],
+['New York Rangers',[[1927,NOW,'NHL']],[1928,1933,1940,1994],''],
+['Vancouver Canucks',[[1946,1970,'LOW'],[1971,NOW,'NHL']],[],'Played in the minor-pro WHL before joining the NHL.'],
+['Philadelphia Flyers',[[1968,NOW,'NHL']],[1974,1975],''],
+['Los Angeles Kings',[[1968,NOW,'NHL']],[2012,2014],''],
+['St. Louis Blues',[[1968,NOW,'NHL']],[2019],''],
+['Pittsburgh Penguins',[[1968,NOW,'NHL']],[1991,1992,2009,2016,2017],''],
+['Minnesota North Stars → Dallas Stars',[[1968,1993,'NHL','Minnesota North Stars'],[1994,NOW,'NHL','Dallas Stars']],[1999],'Absorbed the Cleveland Barons in 1978.','mns'],
+['Seals → Cleveland Barons',[[1968,1970,'NHL','Oakland Seals'],[1971,1976,'NHL','California Golden Seals'],[1977,1978,'NHL','Cleveland Barons']],[],'Merged into the North Stars, 1978.','cle'],
+['Buffalo Sabres',[[1971,NOW,'NHL']],[],''],
+['Edmonton Oilers',[[1973,1973,'WHA','Alberta Oilers'],[1974,1979,'WHA','Edmonton Oilers'],[1980,NOW,'NHL']],[1984,1985,1987,1988,1990],'One of four WHA clubs taken into the NHL in 1979.'],
+['Quebec Nordiques → Colorado Avalanche',[[1973,1979,'WHA','Quebec Nordiques'],[1980,1995,'NHL'],[1996,NOW,'NHL','Colorado Avalanche']],[1996,2001,2022],''],
+['New England / Hartford Whalers → Carolina Hurricanes',[[1973,1979,'WHA','New England Whalers'],[1980,1997,'NHL','Hartford Whalers'],[1998,NOW,'NHL','Carolina Hurricanes']],[2006,2026],'2026 champions.'],
+['Winnipeg Jets (1972) → Coyotes',[[1973,1979,'WHA','Winnipeg Jets'],[1980,1996,'NHL'],[1997,2014,'NHL','Phoenix Coyotes'],[2015,2024,'NHL','Arizona Coyotes']],[],'Franchise deactivated 2024; its hockey operations went to Utah. In Sept 2026 the NHL folded the original Jets’ records into today’s Jets.','wpg1'],
+['Chicago Cougars',[[1973,1975,'WHA']],[],''],
+['Cleveland Crusaders → Minnesota Fighting Saints',[[1973,1976,'WHA','Cleveland Crusaders'],[1977,1977,'WHA','Minnesota Fighting Saints (II)']],[],''],
+['Houston Aeros',[[1973,1978,'WHA']],[],'Gordie Howe played here with his sons.'],
+['LA Sharks → Michigan Stags / Baltimore Blades',[[1973,1974,'WHA','Los Angeles Sharks'],[1975,1975,'WHA','Michigan Stags / Baltimore Blades']],[],'Moved to Baltimore mid-season 1975.'],
+['Minnesota Fighting Saints',[[1973,1976,'WHA']],[],'Folded Feb 1976.'],
+['NY Raiders → San Diego Mariners',[[1973,1973,'WHA','New York Raiders'],[1974,1974,'WHA','NY Golden Blades / Jersey Knights'],[1975,1977,'WHA','San Diego Mariners']],[],''],
+['Ottawa Nationals → Birmingham Bulls',[[1973,1973,'WHA','Ottawa Nationals'],[1974,1976,'WHA','Toronto Toros'],[1977,1979,'WHA','Birmingham Bulls']],[],''],
+['Philadelphia Blazers → Calgary Cowboys',[[1973,1973,'WHA','Philadelphia Blazers'],[1974,1975,'WHA','Vancouver Blazers'],[1976,1977,'WHA','Calgary Cowboys']],[],''],
+['New York Islanders',[[1973,NOW,'NHL']],[1980,1981,1982,1983],''],
+['Atlanta / Calgary Flames',[[1973,1980,'NHL','Atlanta Flames'],[1981,NOW,'NHL','Calgary Flames']],[1989],''],
+['Washington Capitals',[[1975,NOW,'NHL']],[2018],''],
+['Kansas City Scouts → New Jersey Devils',[[1975,1976,'NHL','Kansas City Scouts'],[1977,1982,'NHL','Colorado Rockies'],[1983,NOW,'NHL','New Jersey Devils']],[1995,2000,2003],''],
+['Indianapolis Racers',[[1975,1979,'WHA']],[],'Folded Dec 1978; Gretzky’s first pro club.'],
+['Phoenix Roadrunners',[[1975,1977,'WHA']],[],''],
+['Denver Spurs → Ottawa Civics',[[1976,1976,'WHA','Denver Spurs / Ottawa Civics']],[],'Moved and folded within one season.'],
+['Cincinnati Stingers',[[1976,1979,'WHA']],[],''],
+['San Jose Sharks',[[1992,NOW,'NHL']],[],''],
+['Ottawa Senators (1992)',[[1993,NOW,'NHL']],[],'New franchise that revived the original Senators’ name.','ott2'],
+['Tampa Bay Lightning',[[1993,NOW,'NHL']],[2004,2020,2021],''],
+['Anaheim Ducks',[[1994,2006,'NHL','Mighty Ducks of Anaheim'],[2007,NOW,'NHL','Anaheim Ducks']],[2007],''],
+['Florida Panthers',[[1994,NOW,'NHL']],[2024,2025],''],
+['Nashville Predators',[[1999,NOW,'NHL']],[],''],
+['Atlanta Thrashers → Winnipeg Jets',[[2000,2011,'NHL','Atlanta Thrashers'],[2012,NOW,'NHL','Winnipeg Jets']],[],'Since Sept 2026 its records include the 1979–96 Jets.','wpg2'],
+['Columbus Blue Jackets',[[2001,NOW,'NHL']],[],''],
+['Minnesota Wild',[[2001,NOW,'NHL']],[],''],
+['Vegas Golden Knights',[[2018,NOW,'NHL']],[2023],''],
+['Seattle Kraken',[[2022,NOW,'NHL']],[],''],
+['Utah Hockey Club / Mammoth',[[2025,2025,'NHL','Utah Hockey Club'],[2026,NOW,'NHL','Utah Mammoth']],[],'New franchise built on the Coyotes’ players and staff.','uta']
+];
+// links: [fromId,toId,year,kind] kind: m merge, p players/franchise passed, r revived
+const L=[['mhc','wan',1904,'p','Montreal HC players form the Wanderers'],['cob','que',1911,'p','Quebec takes over Cobalt’s NHA franchise'],['tec','blu',1916,'m','Shamrocks merged into the Blueshirts'],['blu','tor',1918,'p','Blueshirts’ players leased to the new NHL Toronto club'],['que','nya',1925,'p','Hamilton roster sold to the New York Americans'],['vct','det',1926,'p','Victoria players sold to Detroit'],['reg','chi',1926,'p','Portland players sold to Chicago'],['cle','mns',1978,'m','Barons merged into the North Stars'],['ott','ott2',1992,'r','Senators name revived'],['wpg1','uta',2024,'p','Coyotes’ hockey operations move to Utah'],['wpg1','wpg2',2026,'r','NHL consolidates both Jets eras’ records']];
+const EV=[[1875,'1st game'],[1883,'Carnival'],[1893,'1st Cup'],[1910,'NHA'],[1918,'NHL'],[1926,'NHL alone'],[1943,'Original Six'],[1968,'Expansion'],[1973,'WHA'],[1980,'Merger']];
+
+// order rows by first season (stable)
+const rows=R.map((r,i)=>({label:r[0],segs:r[1].map((s,j,a)=>({a:s[0],b:s[1],lg:s[2],name:s[3]||null})),cups:r[2],note:r[3],id:r[4]||'r'+i,i}));
+rows.forEach(r=>{let n=r.label;r.segs.forEach(s=>{if(s.name)n=s.name;else s.name=n;});});
+rows.sort((p,q)=>p.segs[0].a-q.segs[0].a||p.i-q.i);
+const idx={};rows.forEach((r,k)=>idx[r.id]=k);
+
+const Y0=1871,Y1=2028,RH=18,BH=12,AX=46,PADR=12,H=rows.length*RH+10;let PX=9,W=0,LW=230;
+const X=y=>(y-Y0)*PX;const sx=a=>X(a-.78),ex=b=>X(b+.22);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=k=>`var(--${k})`;
+const season=y=>y<1906?`${y}`:`${y-1}–${String(y).slice(2)}`;
+
+// figures
+const cupN=rows.reduce((t,r)=>t+r.cups.length,0);
+const active=rows.filter(r=>r.segs.at(-1).b===NOW&&r.segs.at(-1).lg==='NHL').length;
+document.getElementById('figs').innerHTML=[[rows.length,'clubs and franchises'],[Object.keys(LG).length-2,'leagues at the top level'],[cupN,'Stanley Cup dots'],[active,'clubs active in 2026–27']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+// legend chips
+let focus=null;
+const leg=document.getElementById('legend');
+leg.innerHTML=Object.entries(LG).map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false"><i style="background:${cv(k)}${k==='LOW'?';background-image:repeating-linear-gradient(45deg,transparent 0 2px,var(--mute) 2px 3px)':''}"></i>${esc(n)}</button>`).join('');
+leg.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;focus=focus===b.dataset.k?null:b.dataset.k;leg.querySelectorAll('.chip').forEach(c=>{c.setAttribute('aria-pressed',c.dataset.k===focus);c.classList.toggle('off',!!focus&&c.dataset.k!==focus)});applyFocus();};
+
+// build board, sized to fit the page width
+const grid=document.getElementById('grid'),board=document.getElementById('board');
+let chart,lastW=0;
+function build(){
+const bw=board.clientWidth;if(bw===lastW)return;lastW=bw;
+LW=Math.round(Math.min(250,Math.max(150,bw*.2)));
+PX=Math.max(5,Math.min(9,(bw-LW-PADR-2)/(Y1-Y0)));W=Math.round((Y1-Y0)*PX+PADR);
+board.classList.toggle('wide',LW+W>bw+1);
+grid.style.setProperty('--lw',LW+'px');
+let ax=`<svg width="${W}" height="${AX}">`;
+EV.forEach((e,k)=>{ax+=`<text x="${X(e[0])}" y="${k%2?24:12}" font-size="11" fill="var(--red)" text-anchor="middle" font-weight="600">${e[1]}</text>`});
+for(let y=1875;y<=2025;y+=5){ax+=`<line x1="${X(y)}" x2="${X(y)}" y1="${AX-(y%25?5:9)}" y2="${AX}" stroke="var(--mute)"/>`;if(y%10===0)ax+=`<text x="${X(y)}" y="${AX-11}" font-size="11" fill="var(--mute)" text-anchor="middle">${y}</text>`}
+ax+='</svg>';
+let lab=`<svg width="${LW}" height="${H}">`;
+let ch=`<svg id="chart" width="${W}" height="${H}"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--LOW)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--mute)" stroke-width="1" opacity=".5"/></pattern><marker id="ar" viewBox="-1 -1 8 8" refX="6" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L6 3L0 6z" fill="var(--ink)" stroke="var(--bg)" stroke-width=".8"/></marker><marker id="arR" viewBox="-1 -1 8 8" refX="6" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L6 3L0 6z" fill="var(--red)" stroke="var(--bg)" stroke-width=".8"/></marker></defs>`;
+// era bands & grid
+ch+=`<rect x="${X(1893-.78)}" y="0" width="${X(1914.22)-X(1892.22)}" height="${H}" fill="var(--gold)" opacity=".09"/>`;
+for(let y=1880;y<=2020;y+=10)ch+=`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H}" stroke="var(--rule)"/>`;
+EV.forEach(e=>{ch+=`<line x1="${X(e[0]-.78)}" x2="${X(e[0]-.78)}" y1="0" y2="${H}" stroke="var(--red)" opacity=".25" stroke-dasharray="2 4"/>`});
+ch+=`<rect id="hi" class="row-hi" x="0" width="${W}" height="${RH}" y="-99"/>`;
+rows.forEach((r,k)=>{
+  const cy=k*RH+RH/2+4,y=cy-BH/2;
+  const last=r.segs.at(-1);let txt='';
+  lab+=`<text x="10" y="${cy+4}" font-size="12" fill="var(--ink)" ${last.b===NOW&&last.lg==='NHL'?'font-weight="700"':''}>${esc(r.label.length>Math.floor((LW-14)/6.3)?r.label.slice(0,Math.floor((LW-14)/6.3)-1)+'…':r.label)}</text>`;
+  if(k%2)ch+=`<rect x="0" y="${k*RH+4}" width="${W}" height="${RH}" fill="var(--rule)" opacity=".25"/>`;
+  r.segs.forEach((s,j)=>{
+    const x0=sx(s.a),x1=s.b===NOW?X(NOW-.4):ex(s.b),w=x1-x0;
+    const fill=s.lg==='LOW'?'url(#hatch)':cv(s.lg);
+    ch+=`<rect class="seg" data-r="${k}" data-s="${j}" data-lg="${s.lg}" x="${x0}" y="${y}" width="${w}" height="${BH}" rx="2" fill="${fill}"/>`;
+    const prev=r.segs[j-1];
+    if(prev){
+      if(prev.b+1<s.a)ch+=`<line x1="${ex(prev.b)+2}" x2="${x0-2}" y1="${cy}" y2="${cy}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+      else if(prev.name!==s.name)ch+=`<line x1="${x0}" x2="${x0}" y1="${y-3}" y2="${y+BH+3}" stroke="var(--ink)" stroke-width="2"/>`;
+    }
+    if((!prev||prev.name!==s.name)&&s.lg!=='LOW'){
+      let run=w,jj=j+1;while(r.segs[jj]&&r.segs[jj].lg!=='LOW'&&r.segs[jj].name===s.name&&r.segs[jj].a===r.segs[jj-1].b+1){const t=r.segs[jj];run=(t.b===NOW?X(NOW-.4):ex(t.b))-x0;jj++}
+      const nm=s.name,dark=['IND','FAHL'].includes(s.lg);if(w>nm.length*5.4+10)txt+=`<text x="${x0+4}" y="${cy+3.5}" font-size="9.5" fill="${dark?'#1a1a1a':'#fff'}" pointer-events="none" font-weight="600">${esc(nm)}</text>`;
+    }
+  });
+  ch+=txt;
+  if(last.b===NOW)ch+=`<path d="M${X(NOW-.4)} ${y} l6 ${BH/2} l-6 ${BH/2}z" fill="${cv(last.lg)}"/>`;
+  r.cups.forEach(c=>{const s=r.segs.find(s=>c>=s.a&&c<=s.b);ch+=`<circle class="cup" data-r="${k}" data-c="${c}" data-lg="${s?s.lg:''}" cx="${X(c-.28)}" cy="${cy}" r="4.3" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/>`});
+});
+L.forEach(l=>{const a=idx[l[0]],b=idx[l[1]];if(a==null||b==null)return;const x=X(l[2]-.28)+(l[3]==='r'?0:0),y1=a*RH+RH/2+4,y2=b*RH+RH/2+4;const d=y2>y1?1:-1;
+  const st=l[3]==='m'?'':l[3]==='p'?'stroke-dasharray="5 3"':'stroke-dasharray="1.5 3"';const col=l[3]==='r'?'var(--red)':'var(--ink)';
+  ch+=`<circle cx="${x}" cy="${y1}" r="2.2" fill="${col}" stroke="var(--bg)" stroke-width=".8"/><path class="lnk" d="M${x} ${y1} C ${x+18} ${y1+d*30}, ${x+18} ${y2-d*30}, ${x} ${y2}" fill="none" stroke="${col}" stroke-width="1.5" ${st} marker-end="url(#${l[3]==='r'?'arR':'ar'})"><title>${esc(l[4])}</title></path>`});
+lab+='</svg>';ch+='</svg>';
+grid.innerHTML=`<div class="corner">Club, by first season</div><div class="axis">${ax}</div><div class="labels">${lab}</div><div>${ch}</div>`;
+
+chart=document.getElementById('chart');applyFocus();
+}
+build();
+new ResizeObserver(()=>build()).observe(board);
+function applyFocus(){if(!chart)return;chart.classList.toggle('dim',!!focus);chart.querySelectorAll('.seg,.cup').forEach(el=>el.classList.toggle('on',el.dataset.lg===focus));}
+
+// tooltip
+const tip=document.getElementById('tip');
+function show(e,html){tip.innerHTML=html;tip.hidden=false;const pad=14;let x=e.clientX+pad,y=e.clientY+pad;const r=tip.getBoundingClientRect();if(x+r.width>innerWidth-8)x=e.clientX-r.width-pad;if(y+r.height>innerHeight-8)y=e.clientY-r.height-pad;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+function info(el){const r=rows[+el.dataset.r];
+  if(el.classList.contains('cup'))return `<b>Stanley Cup ${el.dataset.c}</b><br>${esc(r.segs.find(s=>+el.dataset.c>=s.a&&+el.dataset.c<=s.b)?.name||r.label)}`;
+  const s=r.segs[+el.dataset.s];
+  const span=s.a===s.b?season(s.a):`${season(s.a)} to ${s.b===NOW?'today':season(s.b)}`;
+  return `<b>${esc(s.name)}</b><br>${esc(LG[s.lg])}, ${span}${r.cups.length?`<br>Cups: ${r.cups.join(', ')}`:''}${r.note?`<br><span style="opacity:.8">${esc(r.note)}</span>`:''}`;}
+grid.addEventListener('pointermove',e=>{const el=e.target.closest('.seg,.cup');if(!el){tip.hidden=true;return}show(e,info(el));document.getElementById('hi').setAttribute('y',+el.dataset.r*RH+4)});
+grid.addEventListener('pointerleave',()=>{tip.hidden=true});
+board.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+
+// find
+const names=new Set();rows.forEach(r=>{names.add(r.label);r.segs.forEach(s=>names.add(s.name))});
+document.getElementById('names').innerHTML=[...names].sort().map(n=>`<option value="${esc(n)}">`).join('');
+const q=document.getElementById('q');
+function go(){const v=q.value.trim().toLowerCase();if(!v)return;const k=rows.findIndex(r=>r.label.toLowerCase().includes(v)||r.segs.some(s=>s.name.toLowerCase().includes(v)));if(k<0)return;const r=rows[k];
+  document.getElementById('hi').setAttribute('y',k*RH+4);
+  scrollTo({top:Math.max(0,board.getBoundingClientRect().top+scrollY+AX+k*RH-innerHeight/3),behavior:'smooth'});board.scrollTo({left:Math.max(0,sx(r.segs[0].a)-120),behavior:'smooth'});}
+q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
+</script>
+</body></html>
