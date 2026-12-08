@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paintings</title>
+  <!-- shared site styles first, then the styles only this page uses -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paintings.css">
+</head>
+<body>
+
+  <a class="back" href="index.html">&larr; Home</a>
+
+  <header class="intro">
+    <h1>Paintings</h1>
+    <p>Works I enjoy, oldest first. Click any painting to open it full size.</p>
+    <p id="seen-count"></p>
+
+    <!-- Collapsible list of every work, filled in by the script below -->
+    <details class="index">
+      <summary><span class="label">All works</span></summary>
+      <ol id="index-list"></ol>
+    </details>
+  </header>
+
+  <!-- The paintings are added here by the script -->
+  <main id="gallery"></main>
+
+  <footer>
+    <hr>
+    <p>Images are reproductions of works by the artists named. Notes are my own.</p>
+    <p><a href="#">Back to top</a></p>
+  </footer>
+
+  <!-- The list of paintings (edit this file to add notes) -->
+  <script src="paintings-data.js"></script>
+
+  <!-- Builds the page from the list above -->
+  <script>
+    // Oldest first
+    const works = [...PAINTINGS].sort((a, b) => a.sort - b.sort);
+
+    document.getElementById('seen-count').textContent =
+      `Seen in person: ${works.filter(w => w.seen).length} of ${works.length}`;
+
+    // Notes box: shows the notes, or a placeholder when empty
+    function notesBox(notes) {
+      const body = notes.trim() ? notes : '<span class="empty">No notes yet.</span>';
+      return `<div class="note-box"><h3>Notes</h3><div>${body}</div></div>`;
+    }
+
+    // Caption under each painting
+    function caption(w) {
+      return `
+        <div class="meta">
+          <h2><span class="label">${w.title}</span></h2>
+          ${w.alt ? `<p class="alt">${w.alt}</p>` : ''}
+          <p class="who">${w.artist}, ${w.date}</p>
+          <p class="where">${w.where}</p>
+          <p class="seen ${w.seen ? 'yes' : ''}">${w.seen ? '☑ Seen in person' : '☐ Not seen in person yet'}</p>
+        </div>`;
+    }
+
+    // One painting, or a series of prints shown together
+    function workHTML(w) {
+      if (w.series) {
+        const prints = w.series.map(p => `
+          <div class="print">
+            <a href="${IMG_DIR + p.file}" target="_blank"><img src="${IMG_DIR + p.file}" alt="${p.name}, ${w.artist}" loading="lazy"></a>
+            <h4>${p.name}</h4>
+            ${notesBox(p.notes)}
+          </div>`).join('');
+        return `${caption(w)}<div class="series">${prints}</div>`;
+      }
+      return `
+        <a class="frame" href="${IMG_DIR + w.file}" target="_blank">
+          <img src="${IMG_DIR + w.file}" alt="${w.title}, ${w.artist}" loading="lazy" onload="this.classList.add('ok')">
+        </a>
+        ${caption(w)}
+        ${notesBox(w.notes)}`;
+    }
+
+    document.getElementById('gallery').innerHTML = works.map(w => `
+      <article class="work" id="${w.id}">
+        <p class="year">${w.date.replace(/\s*\(.*\)/, '')}</p>
+        ${workHTML(w)}
+      </article>`).join('');
+
+    document.getElementById('index-list').innerHTML = works.map(w =>
+      `<li><a href="#${w.id}">${w.title}</a> <span>${w.artist}, ${w.date.replace(/\s*\(.*\)/, '')}</span>${w.seen ? ' <b class="tick">☑</b>' : ''}</li>`
+    ).join('');
+
+    // Jumping to a painting: images above it may still be loading and push it
+    // down, so we re-check the position a few times until things settle.
+    function goTo(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let tries = 0;
+      const jump = () => { el.scrollIntoView({ block: 'start' }); if (++tries < 6) setTimeout(jump, 400); };
+      jump();
+    }
+    document.getElementById('index-list').addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.hash);
+      goTo(a.hash.slice(1));
+    });
+    if (location.hash) addEventListener('load', () => goTo(location.hash.slice(1)));
+  </script>
+</body>
+</html>

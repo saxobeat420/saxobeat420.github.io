@@ -1,0 +1,160 @@
+/* Styles for paintings.html only.
+   The font, colours and .label (yellow highlight) come from style.css. */
+
+
+
+/* "Home" link in the corner, same retro button style */
+.back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #ffff00;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}
+.back:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+
+.intro p { margin: 0 0 20px; }
+.intro h1 { margin-bottom: 12px; }
+
+/* ---------- Index of all works ---------- */
+.index {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+.index summary {
+  cursor: pointer;
+  text-align: center;
+  list-style: none;
+}
+.index summary::-webkit-details-marker { display: none; }
+.index summary .label::after { content: " ▾"; }
+.index[open] summary .label::after { content: " ▴"; }
+.index ol {
+  margin: 14px 0 0;
+  padding: 14px 14px 14px 44px;
+  border: 2px dashed #000;
+  font-size: 14px;
+}
+.index li { margin: 4px 0; }
+.index li span { color: #555; font-size: 12px; }
+
+/* ---------- Each painting ---------- */
+.work {
+  max-width: 1100px;
+  margin: 90px auto 0;
+  scroll-margin-top: 20px;
+}
+
+/* the date above each work, like a timeline marker */
+.year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-weight: bold;
+  font-size: 15px;
+}
+.year::before,
+.year::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dotted #000;
+}
+
+/* the painting itself: as big as the screen allows */
+.frame { display: inline-block; max-width: 100%; }
+.frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border: 2px solid #000;
+  box-shadow: 8px 8px 0 #000;
+  background: #eee;
+  min-height: 50vh; /* holds space until the image loads, so links to a painting land in the right place */
+}
+.frame img.ok { min-height: 0; }
+.frame:hover img { box-shadow: 10px 10px 0 #000; }
+
+/* caption */
+.meta { margin-top: 26px; }
+.meta h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-style: italic;
+}
+.meta p { margin: 2px 0; }
+.meta .alt { font-size: 13px; color: #555; font-style: italic; }
+.meta .who { font-weight: bold; }
+.meta .where { font-size: 13px; }
+
+.meta .seen {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #888;
+}
+.meta .seen.yes {
+  color: #000;
+  font-weight: bold;
+  background: #ffff00;
+  padding: 0 4px;
+}
+.index .tick { color: #000; }
+
+/* notes box */
+.note-box {
+  max-width: 680px;
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  border: 2px dotted #000;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.note-box h3 {
+  display: inline-block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  background: #ffff00;
+  padding: 0 4px;
+}
+.note-box .empty { color: #888; font-style: italic; }
+
+/* ---------- Series (e.g. the four prints) ---------- */
+.series {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 26px;
+  text-align: left;
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #000;
+  box-shadow: 5px 5px 0 #000;
+}
+.print h4 {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 16px;
+}
+.print .note-box { margin-top: 10px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .series { grid-template-columns: minmax(0, 1fr); }
+  .back { position: static; display: inline-block; margin-bottom: 20px; }
+  .meta h2 { font-size: 18px; }
+}
