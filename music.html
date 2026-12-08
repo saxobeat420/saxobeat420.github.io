@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+
+  <a class="back" href="index.html">&larr; Home</a>
+
+  <header class="intro">
+    <h1>Music</h1>
+    <p>Music is great.</p>
+  </header>
+
+  <!-- ===== SPOTIFY WRAPPED ===== -->
+  <section class="wrapped">
+    <h2 class="section-title"><span class="label">Spotify Wrapped depuis 2019</span></h2>
+    <div class="shelf-wrap">
+      <button class="nav prev" aria-label="Previous">&#8592;</button>
+      <div class="shelf" id="shelf"></div>
+      <button class="nav next" aria-label="Next">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===== ALBUM TIMELINE =====
+       Everything inside #tl is placed by the script below. -->
+  <section>
+    <h2 class="section-title"><span class="label">Top albums of all time</span></h2>
+    <p class="sub-intro">Environ au moment où je les ai écoutés pour la première fois.</p>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <footer>
+    <hr>
+    <p>Wrapped images from Spotify. Album titles belong to their artists.</p>
+    <p><a href="#">Back to top</a></p>
+  </footer>
+
+  
+  <script src="music-data.js"></script>
+  <script>
+    // ---------- Wrapped shelf ----------
+    const shelf = document.getElementById('shelf');
+    shelf.innerHTML = [...WRAPPED].reverse().map(y => `
+      <figure class="card">
+        <a href="${WRAPPED_DIR + y}.jpg" target="_blank">
+          <img src="${WRAPPED_DIR + y}.jpg" alt="My Spotify Wrapped ${y}" loading="lazy">
+        </a>
+        <figcaption>${y}</figcaption>
+      </figure>`).join('');
+    const step = () => shelf.querySelector('.card').offsetWidth + 24;
+    document.querySelector('.prev').onclick = () => shelf.scrollBy({ left: -step(), behavior: 'smooth' });
+    document.querySelector('.next').onclick = () => shelf.scrollBy({ left:  step(), behavior: 'smooth' });
+
+    // ---------- Album timeline ----------
+    const tl = document.getElementById('tl');
+    const YEAR_HEIGHT = 150;   // pixels per year on the arrow
+    const GAP = 10;            // space between cards
+    const ARM = 46;            // distance from the arrow to the cards
+
+    // 1. Create every element once: year marks, era titles, album cards.
+    const items = [];
+    const JUMPS = (typeof TIMELINE_JUMPS !== 'undefined') ? TIMELINE_JUMPS : [];
+    const JUMP_SIZE = 0.45;    // how long (in years) a jump looks on the arrow
+
+    // turns a date into a distance down the arrow, shrinking the skipped stretches
+    function pos(t) {
+      let x = t - TIMELINE_START;
+      for (const [a, b] of JUMPS) {
+        if (t >= b) x -= (b - a) - JUMP_SIZE;
+        else if (t > a) x -= (t - a) - JUMP_SIZE * (t - a) / (b - a);
+      }
+      return x;
+    }
+
+    // a break mark in the middle of each jump
+    JUMPS.forEach(([a, b]) => items.push({ t: a, kind: 3, mid: pos(a) + JUMP_SIZE / 2 }));
+
+    for (let y = TIMELINE_START; y < TIMELINE_END; y++) {
+      if (JUMPS.some(([a, b]) => y > a && y < b)) continue;   // no year marks inside a jump
+      const el = document.createElement('div');
+      el.className = 'tick';
+      el.textContent = y;
+      items.push({ t: y, kind: 0, el });
+    }
+    ERAS.forEach(e => {
+      const el = document.createElement('div');
+      el.className = 'era';
+      el.innerHTML = `<p class="era-years">${e.years}</p><h3>${e.name}</h3>${e.text ? `<p class="era-text">${e.text}</p>` : ''}`;
+      items.push({ t: e.start, kind: 1, el });
+    });
+    ALBUMS.forEach(a => {
+      const el = document.createElement('div');
+      el.className = 'album' + (a.cover ? ' has-cover' : '');
+      el.innerHTML = `
+        ${a.cover ? `<img src="${a.cover}" alt="${a.title} cover" width="64" height="64" loading="lazy" onerror="this.remove(); relayout()">` : ''}
+        <div><p class="title">${a.title}</p><p class="artist">${a.artist}</p>${a.note ? `<p class="note">${a.note}</p>` : ''}</div>`;
+      items.push({ t: a.when, kind: 2, el, side: a.side });
+    });
+    const ORDER = { 1: 0, 0: 1, 3: 2, 2: 3 };   // at the same date: era title, then year mark, then albums
+    items.sort((a, b) => a.t - b.t || ORDER[a.kind] - ORDER[b.kind]);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    tl.append(svg, ...items.filter(i => i.el).map(i => i.el));
+
+    // 2. Place everything. Runs again whenever the page width changes.
+    function layout() {
+      const W = tl.clientWidth;
+      const narrow = W < 640;                  // phones: arrow on the left
+      const axis = narrow ? 24 : Math.round(W / 2);
+      const cardW = narrow ? W - axis - ARM : Math.min(280, axis - ARM - 6);
+      const top = 20;
+
+      let offset = 0;                          // extra space added to make room
+      let floor = 0;                           // nothing may go above this line
+      const bottom = { left: 0, right: 0 };    // lowest card on each side
+      let lines = '';
+      const breaks = [];                       // where the arrow is cut
+
+      for (const it of items) {
+        let y = top + pos(it.t) * YEAR_HEIGHT + offset;
+
+        if (it.kind === 3) {                   // a jump: remember where to cut the arrow
+          breaks.push(top + it.mid * YEAR_HEIGHT + offset);
+          continue;
+        }
+        const s = it.el.style;
+
+        if (it.kind === 0) {                   // year mark on the arrow
+          if (y < floor) { offset += floor - y; y = floor; }
+          s.top = y + 'px';
+          s.left = axis + 'px';
+          lines += `<line x1="${axis - 6}" x2="${axis + 6}" y1="${y}" y2="${y}" class="tk"/>`;
+        }
+
+        else if (it.kind === 1) {              // era title across the arrow
+          const w = narrow ? W : Math.min(560, W - 40);
+          s.width = w + 'px';
+          s.left = (narrow ? 0 : axis - w / 2) + 'px';
+          const start = Math.max(y, bottom.left, bottom.right, floor);
+          offset += start - y;
+          s.top = start + 'px';
+          const h = it.el.offsetHeight;
+          floor = bottom.left = bottom.right = start + h + 24;
+          offset += h + 36;
+        }
+
+        else {                                 // album card
+          const side = narrow ? 'right' : (it.side || (bottom.left <= bottom.right ? 'left' : 'right'));
+          s.width = cardW + 'px';
+          const h = it.el.offsetHeight;
+          let anchor = Math.max(y, floor + 8);
+          let cardTop = Math.max(anchor - h / 2, bottom[side]);
+          const late = cardTop - (anchor - h / 2) - 26;
+          if (late > 0) { offset += late; anchor += late; }  // stretch the arrow when a year is crowded
+          const left = side === 'right' ? axis + ARM : axis - ARM - cardW;
+          s.left = left + 'px';
+          s.top = cardTop + 'px';
+          it.el.classList.toggle('on-left', side === 'left');
+          bottom[side] = cardTop + h + GAP;
+          const x2 = side === 'right' ? left : left + cardW;
+          const yMid = cardTop + h / 2;
+          lines += `<path d="M${axis} ${anchor} L${(axis + x2) / 2} ${anchor} L${x2} ${yMid}" class="cn"/><circle cx="${axis}" cy="${anchor}" r="3.5" class="dot"/>`;
+        }
+      }
+
+      // the arrow itself, with its head at the end
+      const end = Math.max(top + pos(TIMELINE_END) * YEAR_HEIGHT + offset, bottom.left, bottom.right) + 20;
+      const H = end + 30;
+      tl.style.height = H + 'px';
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      svg.innerHTML = `<line x1="${axis}" x2="${axis}" y1="0" y2="${end}" class="ax"/>
+        <path d="M${axis - 9} ${end - 4} L${axis} ${end + 14} L${axis + 9} ${end - 4} Z" class="head"/>` + lines +
+        // each jump: the arrow stops, two slanted strokes, then it picks up again
+        breaks.map(b => `<rect x="${axis - 12}" y="${b - 9}" width="24" height="18" class="gap"/>
+          <line x1="${axis - 10}" y1="${b - 3}" x2="${axis + 10}" y2="${b - 9}" class="brk"/>
+          <line x1="${axis - 10}" y1="${b + 9}" x2="${axis + 10}" y2="${b + 3}" class="brk"/>`).join('');
+    }
+
+    // if a cover is missing, its card gets shorter, so redo the layout once things settle
+    let pending;
+    function relayout() { clearTimeout(pending); pending = setTimeout(layout, 50); }
+
+    let lastW = 0;
+    new ResizeObserver(() => { if (tl.clientWidth !== lastW) { lastW = tl.clientWidth; layout(); } }).observe(tl);
+    addEventListener('load', layout);   // again once fonts and covers have loaded
+  </script>
+</body>
+</html>

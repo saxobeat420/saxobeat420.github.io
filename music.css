@@ -1,0 +1,157 @@
+/* Styles for music.html only.
+   Fonts, colours and .label (yellow highlight) come from style.css. */
+
+/* "Home" link in the corner */
+.back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #ffff00;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 2px solid #000;
+}
+.back:hover { background: #000; color: #ffff00; }
+
+.intro h1 { margin-bottom: 12px; }
+.intro p { margin: 0; }
+
+.section-title {
+  margin: 70px 0 22px;
+  font-size: 24px;
+}
+.sub-intro { margin: -10px 0 10px; font-size: 14px; color: #555; }
+
+/* ============ SPOTIFY WRAPPED SHELF ============ */
+.shelf-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shelf {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 18px;
+}
+.card {
+  flex: 0 0 auto;
+  width: 230px;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid #000;
+  border-radius: 10px;
+  background: #111;
+}
+.card figcaption {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.nav {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 2px solid #000;
+  font: bold 18px "Lucida Console", Consolas, monospace;
+  cursor: pointer;
+}
+.nav:hover { background: #000; color: #fff; }
+
+/* ============ ALBUM TIMELINE ============ */
+.tl {
+  position: relative;
+  max-width: 1000px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+.tl > * { position: absolute; }
+.tl svg { top: 0; left: 0; overflow: visible; pointer-events: none; }
+
+/* the arrow and the connecting lines */
+.ax   { stroke: #000; stroke-width: 2; }
+.head { fill: #000; }
+.tk   { stroke: #000; stroke-width: 2; }
+.cn   { fill: none; stroke: #000; stroke-width: 1; }
+.dot  { fill: #fff; stroke: #000; stroke-width: 1.5; }
+.gap  { fill: #fff; }                         /* the cut in the arrow */
+.brk  { stroke: #000; stroke-width: 2; }      /* the two slanted strokes */
+
+/* year marks: a small label sitting on the arrow */
+.tick {
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 1px solid #000;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+/* era titles */
+.era {
+  background: #fff;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 12px 16px;
+  text-align: center;
+  z-index: 2;
+}
+.era-years {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: #555;
+}
+.era h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+.era-text {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* album cards */
+.album {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #000;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.album.on-left { flex-direction: row-reverse; text-align: right; }
+.album img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #000;
+}
+.album p { margin: 0; }
+.album .title { font-weight: bold; }
+.album .artist { color: #555; }
+.album .note { margin-top: 4px; font-size: 12px; font-style: italic; }
+
+/* ============ PHONES ============ */
+@media (max-width: 560px) {
+  .back { position: static; display: inline-block; margin-bottom: 20px; }
+  .card { width: 190px; }
+  .nav { display: none; }
+}
