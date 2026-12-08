@@ -1,0 +1,231 @@
+/* ============================================
+   GENERAL PAGE
+   ============================================ */
+
+* {
+  box-sizing: border-box; /* padding is counted inside widths, easier layouts */
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background: #fff;
+  color: #000;
+  font-family: "Lucida Console", Consolas, "Courier New", monospace;
+  text-align: center;
+}
+
+h1 {
+  font-size: 44px;
+  margin: 0 0 40px;
+}
+
+.header-img {
+  display: block;      /* puts the image on its own line */
+  margin: 0 auto 32px; /* auto on both sides centres it; 32px of space below */
+  max-width: 100%;     /* never wider than the screen, so phones are fine */
+  height: auto;        /* keeps its proportions */
+  width: 300px;
+}
+
+a {
+  color: #6b3fd4; /* retro purple links */
+}
+
+/* ============================================
+   MENU: the two main buttons sit side by side
+   ============================================ */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;          /* wraps onto new lines on small screens */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   BANNER: the shared look of every button
+   ============================================ */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 240px;
+  height: 88px;
+  padding: 0 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #000;
+  cursor: pointer;
+  list-style: none;         /* hides the default ▶ triangle of <summary> */
+  transition: transform .1s;
+}
+.banner::-webkit-details-marker { display: none; } /* hides the triangle in Safari */
+
+.banner:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* the tilted white square holding the symbol */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
+  transform: rotate(-6deg);
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+/* the yellow highlighted text */
+.label {
+  background: #ffff00;
+  padding: 2px 4px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ============================================
+   UNROLLING MENU
+   ============================================ */
+
+.group { margin: 0; }
+
+/* little arrow after the label that flips when opened */
+.group > summary .label::after { content: " ▾"; }
+.group[open] > summary .label::after { content: " ▴"; }
+
+.sub {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 2px dashed #000;
+  display: grid;
+  gap: 10px;
+  animation: unroll .25s ease-out;
+}
+.sub .banner {
+  height: 60px;
+  min-width: 0;
+}
+.sub .icon { width: 34px; height: 34px; font-size: 20px; }
+.sub .label { font-size: 16px; }
+
+@keyframes unroll {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============================================
+   BUTTON PATTERNS (pure CSS, no images needed)
+   Swap any of these for your own background
+   images later, e.g. background: url("images/art.gif");
+   ============================================ */
+
+/* Art: pink and red checkerboard */
+.art {
+  background: url("images/mona-lisa.jpg") center 23% / cover;
+}
+
+/* Others: blue studs */
+.others {
+  background:
+    conic-gradient(from 45deg, #1b2cff 25%, #0010a8 0 50%, #4d5cff 0 75%, #000a70 0) 0 0 / 20px 20px;
+}
+
+/* Paintings: rainbow stripes */
+.paintings {
+  background: url("images/wave.jpg") center 30% / cover;
+}
+
+/* Recipes: red picnic gingham */
+.recipes {
+  background:
+    linear-gradient(90deg, rgba(220, 20, 40, .5) 50%, transparent 0) 0 0 / 20px 20px,
+    linear-gradient(rgba(220, 20, 40, .5) 50%, #fff 0) 0 0 / 20px 20px;
+}
+
+/* Book reports: lined notebook paper */
+.books {
+  background:
+    linear-gradient(90deg, transparent 18px, #e33 18px 20px, transparent 20px),
+    repeating-linear-gradient(#fdfbe8 0 11px, #8ab4f8 11px 12px);
+}
+
+/* Music albums: black with vinyl records */
+.albums {
+  background:
+    radial-gradient(circle, #e33 0 3px, #111 4px 9px, #333 10px, #111 11px 13px, transparent 14px) 0 0 / 30px 30px,
+    #000;
+}
+
+/* Notes: yellow graph paper */
+.notes {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .15) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(rgba(0, 0, 0, .15) 1px, transparent 1px) 0 0 / 12px 12px,
+    #fff176;
+}
+
+/* Hockey timeline: ice with rink lines */
+.hockey {
+  background:
+    linear-gradient(90deg, transparent 30%, #1d3a8a 30% 33%, transparent 33% 48%, #c8102e 48% 52%, transparent 52% 67%, #1d3a8a 67% 70%, transparent 70%),
+    #eaf4fb;
+}
+
+/* ============================================
+   ABOUT ME + FOOTER
+   ============================================ */
+
+.about {
+  max-width: 600px;
+  margin: 48px auto 0;
+  padding: 16px 20px;
+  border: 2px dotted #000;
+  text-align: left;
+}
+.about h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  display: inline-block;
+  background: #ffff00;
+  padding: 0 4px;
+}
+
+.hello-img {
+  display: block;      /* puts the image on its own line */
+  margin: 0 auto 32px; /* auto on both sides centres it; 32px of space below */
+  max-width: 100%;     /* never wider than the screen, so phones are fine */
+  height: auto;        /* keeps its proportions */
+}
+
+footer {
+  max-width: 650px;
+  margin: 40px auto 0;
+  font-size: 13px;
+  font-style: italic;
+}
+footer hr {
+  border: 0;
+  border-top: 2px dotted #000;
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   PHONES: stack the main buttons full width
+   ============================================ */
+
+@media (max-width: 560px) {
+  h1 { font-size: 32px; }
+  .menu { flex-direction: column; align-items: stretch; }
+  .banner { min-width: 0; }
+}
