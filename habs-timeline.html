@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadiens Rosters by Decade</title>
+  <style>
+    /* Same look as the hockey clubs timeline: white ice, Habs red and blue, typewriter font */
+    :root { --red: #af1e2d; --blue: #192168; --ice: #eaf4fb; --gold: #e8a400; --ink: #000; --mute: #4a4f5a; --rule: #d9dee6; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 "Lucida Console", Consolas, "Courier New", monospace; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px max(4vw, 16px) 60px; }
+
+    .home { display: inline-block; margin-bottom: 16px; background: var(--blue); color: #fff; text-decoration: none; font-weight: bold; padding: 4px 10px; border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+    .home:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+
+    /* header drawn like a rink: blue boards, red goal lines and creases */
+    .rink { position: relative; border: 6px solid var(--blue); border-radius: 72px; padding: 26px 86px;
+      background: linear-gradient(90deg, transparent 40px, var(--red) 40px 43px, transparent 43px calc(100% - 43px), var(--red) calc(100% - 43px) calc(100% - 40px), transparent 0), #fff;
+      box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+    .rink::before, .rink::after { content: ""; position: absolute; top: 50%; width: 24px; height: 52px; margin-top: -26px; background: #cfe7f7; border: 3px solid var(--red); }
+    .rink::before { left: 43px; border-left: 0; border-radius: 0 52px 52px 0; }
+    .rink::after { right: 43px; border-right: 0; border-radius: 52px 0 0 52px; }
+    h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.1; margin: 0; }
+    h1 span { color: var(--red); }
+    .lede { margin: 10px 0 0; font-size: 14px; max-width: 70ch; }
+    .figs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 16px; }
+    .figs b { display: block; font-size: 28px; line-height: 1; color: var(--blue); }
+    .figs div:nth-child(even) b { color: var(--red); }
+    .figs span { font-size: 12px; }
+
+    /* legend and decade jump links */
+    .keys { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12px; margin: 22px 0 10px; align-items: center; }
+    .keys .k { display: inline-flex; align-items: center; gap: 6px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+    .jump a { border: 2px solid #000; padding: 3px 8px; font-size: 13px; color: #000; text-decoration: none; box-shadow: 2px 2px 0 #000; background: #fff; }
+    .jump a:hover { background: var(--blue); color: #fff; }
+    .find { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .find input { font: 16px "Lucida Console", Consolas, monospace; padding: 6px 10px; border: 2px solid #000; width: min(22em, 100%); box-shadow: 2px 2px 0 var(--red); }
+    .find span { font-size: 12px; color: var(--mute); }
+
+    /* ===== one chart per decade ===== */
+    .decade { margin-top: 56px; scroll-margin-top: 16px; }
+    .decade h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 4px; font-size: 26px; border-top: 4px solid var(--blue); padding-top: 10px; }
+    .decade h2 small { font-size: 13px; font-weight: normal; color: var(--mute); }
+    .decade .caps { margin: 0 0 12px; font-size: 13px; color: var(--mute); }
+    .chart { overflow-x: auto; border-bottom: 4px solid var(--blue); }
+    .grid { --lab: 230px; min-width: 640px; position: relative; }
+
+    .axis, .row { display: grid; grid-template-columns: var(--lab) 1fr; }
+    .axis { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 2px solid var(--red); }
+    .cols { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+    .axis .cols div { text-align: center; font-size: 11px; padding: 22px 0 4px; position: relative; font-weight: bold; }
+    .axis .cols div.cup { color: #7a5600; }
+    .axis .cols div.cup::before { content: "★ CUP"; position: absolute; top: 4px; left: 0; right: 0; font-size: 10px; color: #7a5600; }
+    .axis .cols div.now::before { content: "now"; position: absolute; top: 4px; left: 0; right: 0; font-size: 10px; color: var(--red); font-weight: normal; }
+    .axis .corner { font-size: 11px; padding: 22px 8px 4px 0; color: var(--mute); }
+
+    .body { position: relative; }
+    .bg { position: absolute; inset: 0 0 0 var(--lab); display: grid; grid-template-columns: repeat(var(--n), 1fr); pointer-events: none; }
+    .bg div { border-left: 1px solid var(--rule); }
+    .bg div.cup { background: rgba(232, 164, 0, .14); border-left-color: rgba(232, 164, 0, .5); }
+
+    .row { position: relative; height: 22px; align-items: center; }
+    .row:nth-child(even) .lab { background: #f6f8fa; }
+    .row:hover .lab, .row.hit .lab { background: #fff3a8; }
+    .lab { height: 100%; display: flex; align-items: center; gap: 6px; padding-right: 8px; font-size: 12px; white-space: nowrap; overflow: hidden; position: sticky; left: 0; z-index: 2; background: #fff; }
+    .lab .n { overflow: hidden; text-overflow: ellipsis; }
+    .lab .pos { color: var(--mute); font-size: 10px; flex-shrink: 0; }
+    .row.vet .lab .tot { background: var(--red); }
+    .lab .tot { margin-left: auto; font-size: 10px; color: #fff; background: var(--blue); padding: 0 4px; flex-shrink: 0; }
+    .track { position: relative; height: 100%; }
+
+    /* bars: one block per season played, joined into stints */
+    .seg { position: absolute; top: 5px; height: 12px; background: var(--red); cursor: pointer; }
+    .seg.first { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    .seg.last { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+    .seg.from { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .seg.to::after { content: ""; position: absolute; right: -7px; top: 0; border: 6px solid transparent; border-left: 7px solid var(--red); border-right: 0; }
+    .seg.cur { background: repeating-linear-gradient(45deg, var(--red) 0 4px, #d9545f 4px 8px); }
+    /* captain and assistants: a blue ring around that season, with a letter */
+    .seg i { position: absolute; inset: -4px 1px; border: 3px solid var(--blue); border-radius: 4px; font-style: normal; font-size: 9px; font-weight: bold; color: #fff; display: grid; place-items: center; }
+    .seg i.a { border-width: 2px; inset: -3px 2px; }
+    .seg i::after { content: attr(data-l); background: var(--blue); padding: 0 2px; line-height: 11px; }
+    /* away from the team, then back */
+    .gap { position: absolute; top: 10px; height: 0; border-top: 2px dashed var(--red); opacity: .8; }
+    .lock { position: absolute; top: 9px; height: 4px; background: var(--red); opacity: .6; }
+    .bg div.lockout { background: repeating-linear-gradient(45deg, transparent 0 6px, #eceff3 6px 9px); }
+    .since { position: absolute; top: 3px; font-size: 10px; color: var(--mute); white-space: nowrap; pointer-events: none; }
+
+    #tip { position: fixed; z-index: 9; max-width: 320px; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 var(--blue); padding: 8px 10px; font-size: 12px; line-height: 1.45; pointer-events: none; }
+    #tip b { color: var(--blue); font-size: 13px; }
+
+    .notes { margin-top: 48px; font-size: 13px; max-width: 900px; }
+    .notes h2 { display: inline-block; font-size: 18px; color: #fff; background: var(--blue); padding: 2px 8px; margin: 0 0 10px; }
+    .notes p { margin: 0 0 10px; }
+
+    @media (max-width: 700px) {
+      .rink { border-radius: 40px; padding: 20px 44px; background: linear-gradient(90deg, transparent 20px, var(--red) 20px 22px, transparent 22px calc(100% - 22px), var(--red) calc(100% - 22px) calc(100% - 20px), transparent 0), #fff; }
+      .rink::before, .rink::after { width: 14px; height: 36px; margin-top: -18px; }
+      .rink::before { left: 22px; } .rink::after { right: 22px; }
+      .grid { --lab: 150px; }
+      .lab .pos { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">&larr; Home</a>
+
+  <header class="rink">
+    <h1>Every Montreal Canadien, <span>decade by decade</span></h1>
+    <p class="lede">Each bar is a player's time with the club, one block per season they dressed for at least one game. Veterans at the top, rookies at the bottom.</p>
+    <div class="figs" id="figs"></div>
+  </header>
+
+  <div class="keys">
+    <span class="k"><svg width="34" height="14"><rect x="0" y="1" width="34" height="12" rx="6" fill="#af1e2d"/></svg>Seasons with the Habs</span>
+    <span class="k"><svg width="34" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#af1e2d" stroke-width="2" stroke-dasharray="4 3"/></svg>Left, then came back</span>
+    <span class="k"><svg width="22" height="14"><path d="M0 1h14l7 6-7 6H0z" fill="#af1e2d"/></svg>Carries on into the next decade</span>
+    <span class="k"><svg width="20" height="14"><rect x="1" y="1" width="18" height="12" fill="#af1e2d"/><text x="10" y="11" font-size="9" fill="#fff" text-anchor="middle">9</text></svg>Seasons so far (red: started in an earlier decade)</span>
+    <span class="k"><svg width="24" height="18"><rect x="2" y="2" width="20" height="14" fill="#af1e2d" stroke="#192168" stroke-width="3" rx="3"/><text x="12" y="13" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">C</text></svg>Captain</span>
+    <span class="k"><svg width="24" height="18"><rect x="2" y="3" width="20" height="12" fill="#af1e2d" stroke="#192168" stroke-width="2" rx="3"/><text x="12" y="12.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">A</text></svg>Assistant</span>
+    <span class="k"><svg width="20" height="14"><rect width="20" height="14" fill="rgba(232,164,0,.3)"/></svg>Stanley Cup season</span>
+  </div>
+  <nav class="jump" id="jump"></nav>
+  <div class="find"><input id="q" list="names" placeholder="Find a player, e.g. Béliveau" aria-label="Find a player"><datalist id="names"></datalist><span id="found"></span></div>
+
+  <main id="decades"></main>
+
+  <section class="notes">
+    <h2>How to read it</h2>
+    <p>Seasons are labelled by the years they cover (2025–26). A player appears in a season if he played at least one game for Montreal that year, even if he spent the rest of it in the minors. When a player was traded, released or retired his bar stops; if he came back later, a dashed line bridges the seasons he spent elsewhere. Rows are ordered by how many seasons the player had played for Montreal by the end of that decade, so long-time veterans sit at the top and first-year players at the bottom. The number next to each name is that count; it is red when the player's Canadiens career started in an earlier decade, and a bar with a square left edge carries on from the previous chart.</p>
+    <p>There was no 2004–05 season (lockout); players who were with the team on both sides of it are drawn straight through that column.</p>
+    <p>Captains and assistants are marked season by season. Assistant captains were not recorded consistently before the 1980s, so many older seasons only show the captain. In seasons where the captaincy changed hands, both captains are marked. Shea Weber was still captain in 2021–22 but never played that season because of injury, so no bar is marked for him that year.</p>
+    <p>Sources: Hockey-Reference.com season rosters (1917–18 to 2026–27), StatsCrew.com NHA rosters (1909–10 to 1916–17), Wikipedia season articles and the List of Montreal Canadiens captains for captains and assistants.</p>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script src="habs-data.js"></script>
+<script>
+{
+  const CUPS = [1916, 1924, 1930, 1931, 1944, 1946, 1953, 1956, 1957, 1958, 1959, 1960, 1965, 1966, 1968, 1969, 1971, 1973, 1976, 1977, 1978, 1979, 1986, 1993];
+  const FIRST = 1910, LAST = HABS.last;   // seasons are stored by the year they end
+  const label = y => `${y - 1}–${String(y).slice(2)}`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // player list: [name, position, [seasons]]
+  const players = HABS.players.map(([name, pos, seasons], id) => ({ id, name, pos, seasons: new Set(seasons), list: seasons }));
+  const role = (pid, y) => {
+    const r = HABS.roles[y];
+    if (!r) return '';
+    if (r.c && r.c.includes(pid)) return 'C';
+    if (r.a && r.a.includes(pid)) return 'A';
+    return '';
+  };
+
+  // decades, newest first: 1910–1920 (the first season is 1909–10), then 1921–1930 ...
+  const decades = [];
+  for (let start = 1921; start <= LAST; start += 10) decades.push([start, Math.min(start + 9, LAST)]);
+  decades.unshift([FIRST, 1920]);
+  decades.reverse();
+
+  // headline figures
+  const cupsTotal = CUPS.length, seasonsTotal = LAST - FIRST + 1 - 1; // minus the 2004–05 lockout
+  document.getElementById('figs').innerHTML = [
+    [players.length, 'players'], [seasonsTotal, 'seasons'], [cupsTotal, 'Stanley Cups'], [decades.length, 'decades']
+  ].map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+  const nameOfDecade = ([a, b]) => a === FIRST ? '1910s' : `${Math.floor((a - 1) / 10) * 10}s`;
+  document.getElementById('jump').innerHTML = decades.map(d => `<a href="#d${d[0]}">${nameOfDecade(d)}</a>`).join('');
+
+  // build every decade chart
+  const html = decades.map(([a, b]) => {
+    const years = []; for (let y = a; y <= b; y++) years.push(y);
+    const n = years.length;
+    const inDecade = players.filter(p => years.some(y => p.seasons.has(y)));
+    // veterans first: seasons played for Montreal up to the end of this decade
+    inDecade.forEach(p => { p.k = p.list.filter(y => y <= b).length; p.f = p.list[0]; });
+    inDecade.sort((p, q) => q.k - p.k || p.f - q.f || p.name.localeCompare(q.name));
+
+    const caps = [...new Set(years.flatMap(y => (HABS.roles[y]?.c || []).map(id => players[id].name)))];
+    const pct = i => (i / n * 100).toFixed(3) + '%';
+
+    const rows = inDecade.map(p => {
+      let bars = '';
+      const played = years.map(y => p.seasons.has(y));
+      const lockIdx = years.indexOf(2005);
+      const throughLockout = lockIdx >= 0 && p.seasons.has(2004) && p.seasons.has(2006);
+      const before = p.list.some(y => y < a), after = p.list.some(y => y > b);
+      if (throughLockout) bars += `<div class="lock" style="left:${pct(lockIdx)};width:${pct(1)}"></div>`;
+      const on = i => played[i] || (throughLockout && i === lockIdx);
+      years.forEach((y, i) => {
+        if (!played[i]) return;
+        const prev = on(i - 1), next = on(i + 1);
+        const cls = ['seg'];
+        if (!prev) cls.push('first');
+        if (!next) cls.push('last');
+        if (i === 0 && before && p.seasons.has(a - 1)) cls.push('from');
+        if (i === n - 1 && after && p.seasons.has(b + 1)) cls.push('to');
+        if (y === LAST && HABS.current) cls.push('cur');
+        const r = role(p.id, y);
+        bars += `<div class="${cls.join(' ')}" data-p="${p.id}" data-y="${y}" style="left:calc(${pct(i)} + 1px);width:calc(${pct(1)} - 2px)">${r ? `<i class="${r === 'A' ? 'a' : ''}" data-l="${r}"></i>` : ''}</div>`;
+      });
+      // dashed bridges for seasons away inside this decade
+      let lastPlayed = -1;
+      years.forEach((y, i) => {
+        if (!played[i]) return;
+        if (lastPlayed >= 0 && i - lastPlayed > 1 && !(throughLockout && i - lastPlayed === 2 && lastPlayed + 1 === lockIdx)) bars += `<div class="gap" style="left:${pct(lastPlayed + 1)};width:${pct(i - lastPlayed - 1)}"></div>`;
+        lastPlayed = i;
+      });
+      // away at the start of the decade but played before it
+      const firstIdx = played.indexOf(true);
+      if (before && firstIdx > 0) bars += `<div class="gap" style="left:0;width:${pct(firstIdx)}"></div>`;
+      // away at the end of the decade but back later
+      const lastIdx = played.lastIndexOf(true);
+      if (after && lastIdx < n - 1) bars += `<div class="gap" style="left:${pct(lastIdx + 1)};width:${pct(n - 1 - lastIdx)}"></div>`;
+      return `<div class="row${before ? ' vet' : ''}" data-name="${esc(p.name.toLowerCase())}"><div class="lab"><span class="n">${esc(p.name)}</span><span class="pos">${esc(p.pos)}</span><span class="tot" title="${p.k} seasons with Montreal by ${label(b)}${before ? ', first in ' + label(p.f) : ''}">${p.k}</span></div><div class="track">${bars}</div></div>`;
+    }).join('');
+
+    return `<section class="decade" id="d${a}">
+      <h2>${nameOfDecade([a, b])} <small>${label(a)} to ${label(b)} · ${inDecade.length} players</small></h2>
+      <p class="caps">Captain${caps.length > 1 ? 's' : ''}: ${caps.map(esc).join(', ') || 'none'}</p>
+      <div class="chart"><div class="grid" style="--n:${n}">
+        <div class="axis"><div class="corner">Player · seasons</div><div class="cols">${years.map(y => `<div class="${CUPS.includes(y) ? 'cup' : ''} ${y === LAST && HABS.current ? 'now' : ''}">${y === 2005 ? 'lockout' : label(y)}</div>`).join('')}</div></div>
+        <div class="body"><div class="bg">${years.map(y => `<div class="${CUPS.includes(y) ? 'cup' : ''}${y === 2005 ? ' lockout' : ''}"></div>`).join('')}</div>${rows}</div>
+      </div></div>
+    </section>`;
+  }).join('');
+  document.getElementById('decades').innerHTML = html;
+
+  // tooltip
+  const tip = document.getElementById('tip');
+  function stints(list) {
+    const out = []; let s = list[0], prev = list[0];
+    for (const y of list.slice(1).concat([null])) {
+      if (y !== null && (y === prev + 1 || (prev === 2004 && y === 2006))) { prev = y; continue; }
+      out.push(s === prev ? label(s) : `${label(s)} to ${label(prev)}`);
+      if (y !== null) { s = y; prev = y; }
+    }
+    return out;
+  }
+  document.getElementById('decades').addEventListener('pointermove', e => {
+    const el = e.target.closest('.seg');
+    if (!el) { tip.hidden = true; return; }
+    const p = players[+el.dataset.p], y = +el.dataset.y, r = role(p.id, y);
+    const st = stints(p.list);
+    tip.innerHTML = `<b>${esc(p.name)}</b> (${esc(p.pos)})<br>${label(y)}${r === 'C' ? ', captain' : r === 'A' ? ', assistant captain' : ''}${CUPS.includes(y) ? ', won the Stanley Cup' : ''}<br>${p.list.length} season${p.list.length > 1 ? 's' : ''} with Montreal, first in ${label(p.list[0])}<br>${st.length > 1 ? 'Stints: ' : ''}${st.join(' · ')}`;
+    tip.hidden = false;
+    const r2 = tip.getBoundingClientRect();
+    let x = e.clientX + 14, yy = e.clientY + 14;
+    if (x + r2.width > innerWidth - 8) x = e.clientX - r2.width - 14;
+    if (yy + r2.height > innerHeight - 8) yy = e.clientY - r2.height - 14;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, yy) + 'px';
+  });
+  document.getElementById('decades').addEventListener('pointerleave', () => tip.hidden = true);
+  addEventListener('scroll', () => tip.hidden = true, { passive: true });
+
+  // search: highlight the player in every decade and jump to his most recent one
+  document.getElementById('names').innerHTML = [...new Set(players.map(p => p.name))].sort().map(n => `<option value="${esc(n)}">`).join('');
+  const q = document.getElementById('q'), found = document.getElementById('found');
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function go() {
+    document.querySelectorAll('.row.hit').forEach(r => r.classList.remove('hit'));
+    const v = norm(q.value.trim());
+    if (!v) { found.textContent = ''; return; }
+    const hits = [...document.querySelectorAll('.row')].filter(r => norm(r.dataset.name).includes(v));
+    hits.forEach(r => r.classList.add('hit'));
+    found.textContent = hits.length ? `found in ${hits.length} decade${hits.length > 1 ? 's' : ''}` : 'no match';
+    if (hits[0]) hits[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  q.addEventListener('change', go);
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+}
+</script>
+</body>
+</html>
