@@ -15,88 +15,107 @@
   
   <img class="header-img" src="images/bed2.jpg">
 
-  <!-- ===== MENU =====
-       Each <details> is a button that unrolls when clicked.
-       <summary> is the part you always see; the <ul> list inside
-       is hidden until the button is opened. No JavaScript needed. -->
-  <nav class="menu">
-
-    <details class="group">
-      <summary class="banner art">
-        <!-- <span class="icon">✿</span> -->
-        <span class="label">Art</span>
-      </summary>
-      <ul class="sub">
-        <li><a class="banner paintings" href="paintings.html"><span class="label">Paintings</span></a></li>
-        <li><a class="banner recipes" href="recipes.html"><span class="label">Recipes</span></a></li>
-        <li><a class="banner books" href="book-reports.html"><span class="label">Book reports</span></a></li>
-        <li><a class="banner albums" href="music.html"><span class="label">Music</span></a></li>
-      </ul>
-    </details>
-
-    <details class="group">
-      <summary class="banner others">
-        <!-- <span class="icon">✱</span> -->
-        <span class="label">Others</span>
-      </summary>
-      <ul class="sub">
-        <li><a class="banner notes" href="notes.html"><span class="label">Notes</span></a></li>
-        <li><a class="banner hockey" href="hockey-timeline.html"><span class="label">Hockey timeline</span></a></li>
-        <li><a class="banner hockey" href="habs-timeline.html"><span class="label">Canadiens rosters</span></a></li>
-      </ul>
-    </details>
-
-  </nav>
-
   <!-- ===== ABOUT ME =====
        Replace this text with your own description. -->
   <section class="about">
     <h2>Hello there</h2>
     <img class="header-img" src="images/hello-there.gif">
     <p class="centered">I'm Fred. Here is a site about stuff. Hope you enjoy.</p>
-    <p class="centered">Follow me on social media.</p>
   </section>
 
-  <!-- ===== SOCIAL BUTTONS =====
-       Replace YOUR-USERNAME in the Spotify link with your own. -->
-  <nav class="socials">
-    <a class="social youtube" href="https://www.youtube.com/@fnadeau" target="_blank" rel="noopener">
-      <!-- little pixel-art TV -->
-      <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
-        <path d="M5 1h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v1h5v10h-14v-10h5v-1h-1v-1h-1z" fill="#000"/>
-        <rect x="2" y="5" width="9" height="8" fill="#fff"/>
-        <path d="M5 7h1v1h1v1h1v1h-1v1h-1v1h-1z" fill="#ff0000"/>
-        <rect x="12" y="6" width="2" height="2" fill="#fff"/>
-        <rect x="12" y="9" width="2" height="1" fill="#fff"/>
-        <rect x="12" y="11" width="2" height="1" fill="#fff"/>
-      </svg>
-      <span>YouTube</span>
-    </a>
-    <a class="social instagram" href="https://www.instagram.com/_fnadeau/" target="_blank" rel="noopener">
-      <!-- little pixel-art camera -->
-      <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
-        <path d="M5 2h6v2h4v10h-14v-10h4z" fill="#000"/>
-        <rect x="2" y="5" width="12" height="8" fill="#fff"/>
-        <rect x="6" y="6" width="4" height="6" fill="#000"/>
-        <rect x="5" y="7" width="6" height="4" fill="#000"/>
-        <rect x="7" y="7" width="2" height="4" fill="#fff"/>
-        <rect x="6" y="8" width="4" height="2" fill="#fff"/>
-        <rect x="12" y="6" width="1" height="1" fill="#000"/>
-      </svg>
-      <span>Instagram</span>
-    </a>
-    <a class="social spotify" href="https://open.spotify.com/user/fredo.nadeau" target="_blank" rel="noopener">
-      <!-- little pixel-art headphones -->
-      <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
-        <path d="M5 2h6v1h2v1h1v2h1v4h-1v-4h-1v-2h-2v-1h-6v1h-2v2h-1v4h-1v-4h1v-2h1v-1h2z" fill="#000"/>
-        <rect x="1" y="9" width="4" height="5" fill="#000"/>
-        <rect x="11" y="9" width="4" height="5" fill="#000"/>
-        <rect x="2" y="10" width="2" height="3" fill="#1db954"/>
-        <rect x="12" y="10" width="2" height="3" fill="#1db954"/>
-      </svg>
-      <span>Spotify</span>
-    </a>
-  </nav>
+  <!-- ===== BANGER CONTENU: the Art and Others menus ===== -->
+  <section class="about">
+    <h2>Banger contenu</h2>
+    <!-- The two buttons.
+         Each <details> is a button that unrolls when clicked.
+         <summary> is the part you always see; the <ul> list inside
+         is hidden until the button is opened. No JavaScript needed. -->
+    <nav class="menu">
+
+      <details class="group">
+        <summary class="banner art">
+          <!-- <span class="icon">✿</span> -->
+          <span class="label">Art</span>
+        </summary>
+        <ul class="sub">
+          <li><a class="banner paintings" href="paintings.html"><span class="label">Paintings</span></a></li>
+          <li><a class="banner recipes" href="recipes.html"><span class="label">Recipes</span></a></li>
+          <li><a class="banner books" href="book-reports.html"><span class="label">Book reports</span></a></li>
+          <li><a class="banner albums" href="music.html"><span class="label">Music</span></a></li>
+        </ul>
+      </details>
+
+      <details class="group">
+        <summary class="banner others">
+          <!-- <span class="icon">✱</span> -->
+          <span class="label">Others</span>
+        </summary>
+        <ul class="sub">
+          <li><a class="banner notes" href="notes.html"><span class="label">Notes</span></a></li>
+          <li><a class="banner nhl" href="hockey-timeline.html"><span class="label">Hockey timeline</span></a></li>
+          <li><a class="banner habs" href="habs-timeline.html"><span class="label">Canadiens rosters</span></a></li>
+        </ul>
+      </details>
+
+    </nav>
+  </section>
+
+  <!-- ===== SOCIAL MEDIA =====
+       Replace YOUR-USERNAME in the Letterboxd link with your own. -->
+  <section class="about">
+    <h2>Social Media</h2>
+    <p class="centered">I try to post sometimes.</p>
+    <nav class="socials">
+      <a class="social youtube" href="https://www.youtube.com/@fnadeau" target="_blank" rel="noopener">
+        <!-- little pixel-art TV -->
+        <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M5 1h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v1h5v10h-14v-10h5v-1h-1v-1h-1z" fill="#000"/>
+          <rect x="2" y="5" width="9" height="8" fill="#fff"/>
+          <path d="M5 7h1v1h1v1h1v1h-1v1h-1v1h-1z" fill="#ff0000"/>
+          <rect x="12" y="6" width="2" height="2" fill="#fff"/>
+          <rect x="12" y="9" width="2" height="1" fill="#fff"/>
+          <rect x="12" y="11" width="2" height="1" fill="#fff"/>
+        </svg>
+        <span>YouTube</span>
+      </a>
+      <a class="social instagram" href="https://www.instagram.com/_fnadeau/" target="_blank" rel="noopener">
+        <!-- little pixel-art camera -->
+        <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M5 2h6v2h4v10h-14v-10h4z" fill="#000"/>
+          <rect x="2" y="5" width="12" height="8" fill="#fff"/>
+          <rect x="6" y="6" width="4" height="6" fill="#000"/>
+          <rect x="5" y="7" width="6" height="4" fill="#000"/>
+          <rect x="7" y="7" width="2" height="4" fill="#fff"/>
+          <rect x="6" y="8" width="4" height="2" fill="#fff"/>
+          <rect x="12" y="6" width="1" height="1" fill="#000"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a class="social spotify" href="https://open.spotify.com/user/fredo.nadeau" target="_blank" rel="noopener">
+        <!-- little pixel-art headphones -->
+        <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M5 2h6v1h2v1h1v2h1v4h-1v-4h-1v-2h-2v-1h-6v1h-2v2h-1v4h-1v-4h1v-2h1v-1h2z" fill="#000"/>
+          <rect x="1" y="9" width="4" height="5" fill="#000"/>
+          <rect x="11" y="9" width="4" height="5" fill="#000"/>
+          <rect x="2" y="10" width="2" height="3" fill="#1db954"/>
+          <rect x="12" y="10" width="2" height="3" fill="#1db954"/>
+        </svg>
+        <span>Spotify</span>
+      </a>
+      <a class="social letterboxd" href="https://letterboxd.com/saxobeat420/" target="_blank" rel="noopener">
+        <!-- little pixel-art film clapperboard -->
+        <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M1 2h14v4h-14z" fill="#000"/>
+          <path d="M3 3h2v2h-2zM7 3h2v2h-2zM11 3h2v2h-2z" fill="#fff"/>
+          <rect x="1" y="7" width="14" height="8" fill="#000"/>
+          <rect x="3" y="10" width="2" height="2" fill="#ff8000"/>
+          <rect x="7" y="10" width="2" height="2" fill="#00e054"/>
+          <rect x="11" y="10" width="2" height="2" fill="#40bcf4"/>
+        </svg>
+        <span>Letterboxd</span>
+      </a>
+    </nav>
+  </section>
 
   <!-- ===== FOOTER / COPYRIGHT ===== -->
   <footer>

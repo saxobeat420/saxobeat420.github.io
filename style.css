@@ -33,7 +33,8 @@ a {
 }
 
 /* ============================================
-   MENU: the two main buttons sit side by side
+   MENU: the two main buttons sit side by side,
+   inside the "Banger contenu" box
    ============================================ */
 
 .menu {
@@ -43,7 +44,7 @@ a {
   align-items: flex-start;
   gap: 20px;
   max-width: 900px;
-  margin: 0 auto;
+  margin: 8px auto 4px;
 }
 
 /* ============================================
@@ -168,8 +169,11 @@ a {
     #fff176;
 }
 
-/* Hockey timeline: ice with rink lines */
-.hockey {
+.nhl {
+  background: url("images/nhl.jpg") center 47% / cover;
+}
+
+.habs {
   background: url("images/ch.jpg") center 47% / cover;
 }
 
@@ -179,7 +183,7 @@ a {
 
 .about {
   max-width: 600px;
-  margin: 48px auto 0;
+  margin: 32px auto 0;
   padding: 16px 20px;
   border: 2px dotted #000;
   text-align: left;
@@ -207,11 +211,11 @@ a {
    ============================================ */
 
 .socials {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 190px);  /* two buttons per row */
   justify-content: center;
   gap: 16px;
-  margin: 32px auto 0;
+  margin: 16px auto 8px;
 }
 .social {
   display: inline-flex;
@@ -245,6 +249,11 @@ a {
     repeating-linear-gradient(rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
     linear-gradient(45deg, #f9c74f, #f3722c 30%, #d62976 60%, #7b2ff7);
 }
+.social.letterboxd {
+  background:
+    repeating-linear-gradient(rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
+    linear-gradient(#456, #14181c);
+}
 .social.spotify {
   background:
     repeating-linear-gradient(rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
@@ -277,6 +286,7 @@ footer hr {
 
 @media (max-width: 560px) {
   h1 { font-size: 32px; }
+  .socials { grid-template-columns: 190px; }  /* one button per row */
   .menu { flex-direction: column; align-items: stretch; }
   .banner { min-width: 0; }
 }
