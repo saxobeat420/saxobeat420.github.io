@@ -245,6 +245,11 @@ a {
     repeating-linear-gradient(rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
     linear-gradient(45deg, #f9c74f, #f3722c 30%, #d62976 60%, #7b2ff7);
 }
+.social.spotify {
+  background:
+    repeating-linear-gradient(rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
+    linear-gradient(#2ee06f, #12873d);
+}
 .social:hover span { animation: blink .6s steps(1) infinite; }
 /* pressed: the edges swap, so the button looks pushed in */
 .social:active {
